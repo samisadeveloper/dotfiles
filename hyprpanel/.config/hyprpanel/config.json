@@ -1,0 +1,14 @@
+{
+  "bar.customModules.storage.paths": [
+    "/"
+  ],
+  "theme.bar.floating": true,
+  "theme.bar.enableShadow": false,
+  "menus.media.hideAuthor": false,
+  "theme.osd.enable": true,
+  "theme.bar.transparent": true,
+  "theme.bar.buttons.workspaces.enableBorder": false,
+  "bar.workspaces.show_numbered": true,
+  "bar.workspaces.workspaceMask": false,
+  "bar.workspaces.showWsIcons": false
+}
