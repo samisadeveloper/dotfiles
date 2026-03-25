@@ -91,7 +91,7 @@ vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
 
 -- Set to true if you have a Nerd Font installed and selected in the terminal
-vim.g.have_nerd_font = false
+vim.g.have_nerd_font = true
 
 -- [[ Setting options ]]
 -- See `:help vim.o`
@@ -104,6 +104,10 @@ vim.o.relativenumber = true
 
 -- Enable mouse mode, can be useful for resizing splits for example!
 vim.o.mouse = 'a'
+
+-- enable spell check
+vim.opt.spell = true
+vim.opt.spelllang = { 'en_us' }
 
 -- Don't show the mode, since it's already in the status line
 vim.o.showmode = false
@@ -384,7 +388,7 @@ require('lazy').setup({
     config = function()
       require('project_nvim').setup {
         -- add other file types here
-        patterns = { '.git', 'Makefile', '_darcs', '.xml', '.hg', '.bzr', '.svn', 'Makefile', 'package.json' },
+        patterns = { '.git', '*.csproj', 'Makefile', '_darcs', '.xml', '.hg', '.bzr', '.svn', 'Makefile', 'package.json' },
       }
     end,
   },
@@ -772,6 +776,7 @@ require('lazy').setup({
       --  Feel free to add/remove any LSPs that you want here. They will automatically be installed.
       --  See `:help lsp-config` for information about keys and how to configure
       local servers = {
+        omnisharp = {},
         lemminx = {},
         biome = {},
         vtsls = {},
