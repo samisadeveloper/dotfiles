@@ -848,6 +848,21 @@ require('lazy').setup({
     end,
   },
 
+  {
+    'mfussenegger/nvim-lint',
+
+    event = {
+      'BufReadPre',
+      'BufNewFile',
+    },
+
+    config = function()
+      vim.api.nvim_create_autocmd({ 'BufWritePost' }, {
+        callback = function() require('lint').try_lint 'cspell' end,
+      })
+    end,
+  },
+
   { -- Autoformat
     'stevearc/conform.nvim',
     event = { 'BufWritePre' },
@@ -1067,7 +1082,6 @@ require('lazy').setup({
   --
   -- require 'kickstart.plugins.debug',
   -- require 'kickstart.plugins.indent_line',
-  -- require 'kickstart.plugins.lint',
   require 'kickstart.plugins.autopairs',
   -- require 'kickstart.plugins.neo-tree',
   -- require 'kickstart.plugins.gitsigns', -- adds gitsigns recommend keymaps
